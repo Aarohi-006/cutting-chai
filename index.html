@@ -1,55 +1,192 @@
 <!doctype html>
 <!--
-  CUTTING CHAI
-  3-D store diorama, part of the Cutting Chai branding project.
-
-  Files
-    index.html  → structure: the page markup (this file)
-    style.css   → look: colours, type, layout of the overlay UI
-    script.js   → behaviour: builds the 3-D store with three.js
+  CUTTING CHAI — brand showcase
+  index.html → this page   ·   site.css → its look   ·   store.html → the 3-D store
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cutting Chai</title>
-  <meta name="description" content="A 3-D diorama of Cutting Chai, a fictional Mumbai-style chai stall in Jackson Heights, Queens.">
-
-  <!-- Brand typefaces: Rozha One (display + Hindi), Playfair Display (text) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap">
-
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Cutting Chai: a fictional Mumbai cutting-chai stall in Jackson Heights, Queens. Brand identity, packaging, posters, merch and a 3-D store.">
+  <meta name="theme-color" content="#3B1D10">
+  <link rel="icon" href="img/logo-pink-english.svg">
+  <link rel="preload" href="fonts/RozhaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<!-- ===== 3-D canvas (three.js draws into this) ===== -->
-<div id="stage" aria-label="3-D model of the Cutting Chai store. Drag to orbit, scroll or pinch to zoom." role="img"></div>
-
 <header class="band">
-  <div class="brand"><b>CUTTING CHAI</b><span>कटिंग चाय</span></div>
-  <div class="meta">Jackson Heights, Queens · fictional store <span class="hint">· drag to orbit, scroll to zoom</span></div>
+  <div class="wrap">
+    <a class="mark" href="#top"><b>CUTTING CHAI</b><span>कटिंग चाय</span></a>
+    <nav aria-label="Sections">
+      <a href="#story">Story</a><a href="#identity">Identity</a><a href="#packaging">Sleeves</a><a href="#posters">Posters</a><a href="#paper">Paper</a><a href="#merch">Merch</a><a href="#social">Social</a><a class="store" href="store.html">3-D Store →</a>
+    </nav>
+  </div>
 </header>
 
-<aside class="note" id="note" aria-live="polite">
-  <h2 id="noteTitle">The street</h2>
-  <p id="noteText">A narrow, loud, hand-painted tapri. The pickup window faces the sidewalk, with stools outside and the steam visible from the corner.</p>
-</aside>
+<main id="top">
 
-<nav class="views" aria-label="Camera views">
-  <button type="button" data-view="street" aria-pressed="true">Street</button>
-  <button type="button" data-view="window" aria-pressed="false">Order window</button>
-  <button type="button" data-view="counter" aria-pressed="false">Chai counter</button>
-  <button type="button" data-view="standing" aria-pressed="false">Standing bar</button>
-  <button type="button" data-view="retail" aria-pressed="false">Retail wall</button>
-  <button type="button" data-view="top" aria-pressed="false">Floor plan</button>
-</nav>
-<div id="err">The 3-D view needs WebGL, which this browser has turned off.</div>
+<!-- ===== Hero ===== -->
+<section class="hero" aria-label="Cutting Chai">
+  <div class="rays" aria-hidden="true"></div>
+  <img class="floaty" src="img/sticker-02-gapshap-bubble.png" alt="" style="left:6%;top:12%">
+  <img class="floaty" src="img/sticker-12-vada-pav.png" alt="" style="left:9%;bottom:10%">
+  <img class="floaty" src="img/sticker-03-kadak-burst.png" alt="" style="right:6%;top:14%">
+  <img class="floaty" src="img/sticker-10-samosa.png" alt="" style="right:9%;bottom:9%">
+  <div class="ticket">
+    <img class="logo" src="img/logo-pink-english.svg" alt="Cutting Chai logo">
+    <p class="tag-hi">एक कटिंग, दो बातें</p>
+    <p class="tag-en">Half a glass. Full conversation.</p>
+    <div class="ctas">
+      <a class="btn pink" href="store.html">Step into the 3-D store</a>
+      <a class="btn" href="#story">See the brand</a>
+    </div>
+    <p class="where">74th St &amp; 37th Rd · Jackson Heights, Queens · 6 AM – Midnight</p>
+  </div>
+</section>
 
-<!-- ===== Libraries, then our script ===== -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="script.js"></script>
+<!-- ===== Story ===== -->
+<section class="block" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <p class="kicker">The idea</p>
+      <h2>A Mumbai tapri on 74th Street<span class="hi-sub">मुंबई की टपरी, क्वींस में</span></h2>
+      <p>In Mumbai, a <i>cutting</i> is half a glass of chai, cut so it's cheap, quick and made to share. You drink it standing up, with whoever is next to you.</p>
+      <p>Cutting Chai brings that street stall to Jackson Heights, Queens: a $2 glass, a loud hand-painted sign and stools on the sidewalk. The identity borrows from Bombay signboards, Irani café menus and the Indian textiles sold two blocks away.</p>
+      <p class="pull">The split logo is the glass: one cutting, two people.</p>
+    </div>
+    <figure><img class="zoom" src="img/cups-trio.jpg" alt="Three Cutting Chai cups with patterned sleeves on a pink background"></figure>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>$2</b><span>One cutting</span></div>
+      <div><b>11</b><span>Sleeve patterns</span></div>
+      <div><b>12</b><span>Posters</span></div>
+      <div><b>2</b><span>Languages, one voice</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Identity ===== -->
+<section class="block on-brown" id="identity">
+  <div class="wrap">
+    <p class="kicker">Identity</p>
+    <h2>Two cards, one glass<span class="hi-sub">लोगो · रंग · अक्षर</span></h2>
+    <p class="lede">The logo splits "cutting" across two offset cards, like a glass poured into two. It comes in a red Hindi version (चाय) and a pink English version (CHAI).</p>
+    <div class="logos">
+      <figure><img src="img/logo-red-hindi.svg" alt="Cutting Chai logo, red with Hindi चाय"><figcaption>Red · Hindi</figcaption></figure>
+      <figure><img src="img/logo-pink-english.svg" alt="Cutting Chai logo, pink with English CHAI"><figcaption>Pink · English</figcaption></figure>
+    </div>
+    <div class="swatches"><div class="swatch"><i style="background:#D6246E"></i><div><b>Rani Pink</b><code>#D6246E</code></div></div><div class="swatch"><i style="background:#F6C330"></i><div><b>Haldi Yellow</b><code>#F6C330</code></div></div><div class="swatch"><i style="background:#3B1D10"></i><div><b>Chai Brown</b><code>#3B1D10</code></div></div><div class="swatch"><i style="background:#F3E3C3"></i><div><b>Doodh Cream</b><code>#F3E3C3</code></div></div><div class="swatch"><i style="background:#E23A2A"></i><div><b>Sindoor Red</b><code>#E23A2A</code></div></div><div class="swatch"><i style="background:#1E9AA0"></i><div><b>Peacock Teal</b><code>#1E9AA0</code></div></div><div class="swatch"><i style="background:#75ACE1"></i><div><b>Monsoon Sky</b><code>#75ACE1</code></div></div><div class="swatch"><i style="background:#B8732E"></i><div><b>Kadak Chai</b><code>#B8732E</code></div></div></div>
+    <div class="type">
+      <div><p class="kicker">Display · Hindi</p><p class="big">कटिंग Cutting</p><p>Rozha One: a high-contrast Devanagari and Latin face that reads like hand-painted shop lettering.</p></div>
+      <div><p class="kicker">Text · English</p><p class="big pf">Half a glass.</p><p>Playfair Display: the Irani-café menu voice, for taglines, prices and every English line.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Packaging ===== -->
+<section class="block" id="packaging">
+  <div class="wrap">
+    <p class="kicker">Packaging</p>
+    <h2>Eleven sleeves, eleven crafts<span class="hi-sub">हर कप, एक कहानी</span></h2>
+    <p class="lede">A 12 oz cup with one logo and a different Indian textile or folk-art pattern on each sleeve, from Ajrakh block print to Warli and Phulkari.</p>
+    <img class="feature zoom" src="img/cups-all.jpg" alt="All eleven Cutting Chai cups with patterned sleeves">
+    <div class="strip" tabindex="0" aria-label="Sleeve patterns, scroll sideways"><figure><img class="zoom" loading="lazy" src="img/sleeve-G-block-print.jpg" alt="Block print pattern cup sleeve, flat"><figcaption><span>Block print</span><span>ब्लॉक प्रिंट</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-H-kolam.jpg" alt="Kolam pattern cup sleeve, flat"><figcaption><span>Kolam</span><span>कोलम</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-I-mughal-cartouche.jpg" alt="Mughal cartouche pattern cup sleeve, flat"><figcaption><span>Mughal cartouche</span><span>मुग़ल</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-J-geo-tiles.jpg" alt="Geometric tiles pattern cup sleeve, flat"><figcaption><span>Geometric tiles</span><span>टाइल्स</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-K-blue-pottery.jpg" alt="Blue pottery pattern cup sleeve, flat"><figcaption><span>Blue pottery</span><span>नीली मिट्टी</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-L-line-lotus.jpg" alt="Line lotus pattern cup sleeve, flat"><figcaption><span>Line lotus</span><span>कमल</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-M-ajrakh.jpg" alt="Ajrakh pattern cup sleeve, flat"><figcaption><span>Ajrakh</span><span>अजरख</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-N-bandhani.jpg" alt="Bandhani pattern cup sleeve, flat"><figcaption><span>Bandhani</span><span>बांधनी</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-O-madhubani.jpg" alt="Madhubani pattern cup sleeve, flat"><figcaption><span>Madhubani</span><span>मधुबनी</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-P-warli.jpg" alt="Warli pattern cup sleeve, flat"><figcaption><span>Warli</span><span>वारली</span></figcaption></figure><figure><img class="zoom" loading="lazy" src="img/sleeve-Q-phulkari.jpg" alt="Phulkari pattern cup sleeve, flat"><figcaption><span>Phulkari</span><span>फुलकारी</span></figcaption></figure></div>
+  </div>
+</section>
+
+<!-- ===== Posters ===== -->
+<section class="block on-pink" id="posters">
+  <div class="wrap">
+    <p class="kicker">Posters</p>
+    <h2>Six objects, six slogans<span class="hi-sub">चाय की बातें</span></h2>
+    <p class="lede">Each illustrated poster of a chai object is paired with a sunburst slogan poster, Hindi first and English second, made for walls, bus stops and motion.</p>
+    <div class="posters"><figure><img class="zoom" loading="lazy" src="img/poster-1-matchbox.jpg" alt="Poster: Matchbox"><figcaption><b style="display:block">Matchbox</b>The box that started it</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-1b-ek-teeli-sau-baatein.jpg" alt="Poster: एक तीली, सौ बातें"><figcaption><span class="hi">एक तीली, सौ बातें</span>Strike up a conversation</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-2-patila.jpg" alt="Poster: Patila"><figcaption><b style="display:block">Patila</b>Boiled twice, poured once</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-2b-kadak-chai.jpg" alt="Poster: कड़क चाय"><figcaption><span class="hi">कड़क चाय</span>Strong opinions</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-3-strainer.jpg" alt="Poster: Strainer"><figcaption><b style="display:block">Strainer</b>Leaves stay, talk goes</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-3b-baatein-bina-chhalni-ki.jpg" alt="Poster: बातें बिना छलनी की"><figcaption><span class="hi">बातें बिना छलनी की</span>Strained chai. Unfiltered talk.</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-4-ketli-pour.jpg" alt="Poster: Ketli"><figcaption><b style="display:block">Ketli</b>The pour</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-4b-aur-ek-cutting.jpg" alt="Poster: और एक कटिंग?"><figcaption><span class="hi">और एक कटिंग?</span>Pour one more</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-5-vada-pav-samosa.jpg" alt="Poster: Nashta"><figcaption><b style="display:block">Nashta</b>Vada pav and samosa</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-5b-chai-ke-saath-nashta.jpg" alt="Poster: चाय के साथ नाश्ता"><figcaption><span class="hi">चाय के साथ नाश्ता</span>A bite with your banter</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-6-biscuit-jar.jpg" alt="Poster: Barni"><figcaption><b style="display:block">Barni</b>The biscuit jar</figcaption></figure><figure><img class="zoom" loading="lazy" src="img/poster-6b-dubo-ke-khao.jpg" alt="Poster: डुबो के खाओ"><figcaption><span class="hi">डुबो के खाओ</span>Dunk first. Talk later.</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- ===== Paper goods ===== -->
+<section class="block on-haldi" id="paper">
+  <div class="wrap">
+    <p class="kicker">Paper goods</p>
+    <h2>Menu, postcards, matchboxes<span class="hi-sub">मेनू · पोस्टकार्ड · माचिस</span></h2>
+    <p class="lede">A laminated bilingual menu, six double-sided postcards from the sleeve patterns, and matchboxes wrapped with a logo on one side and a pattern on the other.</p>
+    <div class="two">
+      <figure style="margin:0"><img class="framed zoom" src="img/menu.jpg" alt="Cutting Chai menu in English and Hindi"><figcaption class="cap">Menu · 8.5 × 11 in, laminated</figcaption></figure>
+      <div>
+        <div class="cards"><figure><img class="zoom" loading="lazy" src="img/postcard-01-ajrakh-orange-hindi-FRONT.jpg" alt="Postcard, ajrakh pattern"></figure><figure><img class="zoom" loading="lazy" src="img/postcard-02-bandhani-orange-hindi-FRONT.jpg" alt="Postcard, bandhani pattern"></figure><figure><img class="zoom" loading="lazy" src="img/postcard-03-madhubani-pink-english-FRONT.jpg" alt="Postcard, madhubani pattern"></figure><figure><img class="zoom" loading="lazy" src="img/postcard-04-warli-pink-english-FRONT.jpg" alt="Postcard, warli pattern"></figure><figure><img class="zoom" loading="lazy" src="img/postcard-05-phulkari-orange-hindi-FRONT.jpg" alt="Postcard, phulkari pattern"></figure><figure><img class="zoom" loading="lazy" src="img/postcard-06-blue-pottery-pink-english-FRONT.jpg" alt="Postcard, blue pattern"></figure></div>
+        <p class="cap" style="margin-top:18px">Postcards · 6 × 4 in, 130 lb cover</p>
+        <img class="framed zoom" style="margin-top:28px" src="img/matchbox-mockup.jpg" alt="Patterned Cutting Chai matchboxes">
+        <p class="cap">Matchboxes · logo + pattern wraps</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Merch ===== -->
+<section class="block" id="merch">
+  <div class="wrap">
+    <p class="kicker">Merch</p>
+    <h2>Totes and stickers<span class="hi-sub">थैला और स्टिकर</span></h2>
+    <p class="lede">A canvas tote with the badge logo on the front and a poster slogan on the back, plus twelve die-cut stickers drawn from the stall.</p>
+    <img class="feature zoom" src="img/tote-collection.jpg" alt="Six Cutting Chai canvas totes, logo front and slogan backs">
+    <div class="stickers"><img class="zoom" loading="lazy" src="img/sticker-01-local-ticket.png" alt="Sticker: local ticket"><img class="zoom" loading="lazy" src="img/sticker-02-gapshap-bubble.png" alt="Sticker: gapshap bubble"><img class="zoom" loading="lazy" src="img/sticker-03-kadak-burst.png" alt="Sticker: kadak burst"><img class="zoom" loading="lazy" src="img/sticker-04-matchstick.png" alt="Sticker: matchstick"><img class="zoom" loading="lazy" src="img/sticker-05-biscuit.png" alt="Sticker: biscuit"><img class="zoom" loading="lazy" src="img/sticker-06-strainer.png" alt="Sticker: strainer"><img class="zoom" loading="lazy" src="img/sticker-07-cheers.png" alt="Sticker: cheers"><img class="zoom" loading="lazy" src="img/sticker-08-aur-ek-kettle.png" alt="Sticker: aur ek kettle"><img class="zoom" loading="lazy" src="img/sticker-09-logo-badge.png" alt="Sticker: logo badge"><img class="zoom" loading="lazy" src="img/sticker-10-samosa.png" alt="Sticker: samosa"><img class="zoom" loading="lazy" src="img/sticker-11-bun-maska.png" alt="Sticker: bun maska"><img class="zoom" loading="lazy" src="img/sticker-12-vada-pav.png" alt="Sticker: vada pav"></div>
+  </div>
+</section>
+
+<!-- ===== Social ===== -->
+<section class="block on-sky" id="social">
+  <div class="wrap">
+    <p class="kicker">Social</p>
+    <h2>@cuttingchai.nyc<span class="hi-sub">गरम गरम गपशप</span></h2>
+    <p class="lede">The posters become the feed, the story and the grid, with a spinning sunburst for motion.</p>
+    <div class="three">
+      <img class="framed zoom" src="img/ig-profile.jpg" alt="Instagram profile grid mockup">
+      <img class="framed zoom" src="img/ig-post.jpg" alt="Instagram feed post mockup">
+      <img class="framed zoom" src="img/ig-story.jpg" alt="Instagram story mockup">
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3-D store ===== -->
+<section class="block on-brown" id="store">
+  <div class="wrap store-cta">
+    <img class="zoom" src="img/store-street.jpg" alt="The 3-D Cutting Chai stall from the street, with striped awning, stools and posters">
+    <div>
+      <p class="kicker">The stall</p>
+      <h2>Walk around the tapri<span class="hi-sub">अंदर आइए</span></h2>
+      <p class="lede">A 3-D model of the stall at 74th Street, with the real posters, menu and patterns on its walls.</p>
+      <ul>
+        <li>Six camera views, from the street to the floor plan</li>
+        <li>Drag to orbit, scroll or pinch to zoom</li>
+      </ul>
+      <a class="btn pink" href="store.html">Enter the 3-D store</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="stub">
+      <div><p class="hi">एक कटिंग, दो बातें</p><p>Half a glass. Full conversation.</p></div>
+      <div><p><b>Visit</b></p><p>74th St &amp; 37th Rd<br>Jackson Heights, Queens, NY 11372</p></div>
+      <div><p><b>Open daily</b></p><p>6 AM – Midnight</p></div>
+    </div>
+    <small>Cutting Chai is a fictional brand, made by Aarohi for the Core 3 final branding project.</small>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""></div>
+<script>
+  // Lightbox: click any .zoom image to see it large; click or Esc to close.
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('img.zoom').forEach(img => img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
 </body>
 </html>

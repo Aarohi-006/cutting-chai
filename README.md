@@ -1,16 +1,19 @@
-# Cutting Chai (3-D store)
+# Cutting Chai
 
-A 3-D diorama of **Cutting Chai**, a fictional Mumbai-style chai stall in Jackson Heights, Queens.
-Part of my Core 3 final branding project, *Cutting Chai*: half a glass, full conversation (एक कटिंग, दो बातें).
+Brand site and 3-D store for **Cutting Chai**, a fictional Mumbai-style cutting-chai stall in Jackson Heights, Queens.
+Part of my Core 3 final branding project: *Half a glass. Full conversation.* (एक कटिंग, दो बातें)
 
 **Live:** https://aarohi-006.github.io/cutting-chai/
 
-## What it is
-- Built with [three.js](https://threejs.org) (r128)
-- `index.html` = structure · `style.css` = look (brand tokens at the top) · `script.js` = the 3-D build
-- Shop sign, awning, chai station, menu board and posters are drawn with the brand's type (Rozha One + Playfair Display) and palette (Rani Pink, Haldi Yellow, Chai Brown, Doodh Cream)
-- Six camera views: street, window, counter, standing, retail, top
-- Drag to rotate, scroll to zoom
+## Pages
+- `index.html` + `site.css`: the brand showcase (story, identity, sleeves, posters, paper goods, merch, social)
+- `store.html` + `store.css` + `store.js`: the 3-D stall, built with three.js r128, with the real posters, menu and sleeves on its walls
 
-## Run it
-Open `index.html` in a browser (needs internet for three.js and Google Fonts).
+## Folders
+- `img/`: brand artwork (posters, sleeves, cups, postcards, totes, stickers, mockups)
+- `fonts/`: Rozha One and Playfair Display (SIL Open Font License)
+- `vendor/`: three.js r128 and OrbitControls, so the site works without a CDN
+
+## Run it locally
+The 3-D store loads images as textures, so open it through a local server, not by double-clicking:
+`python3 -m http.server` in this folder, then visit http://localhost:8000
